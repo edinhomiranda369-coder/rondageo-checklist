@@ -17,262 +17,39 @@
       --border: #334155;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      padding-bottom: 48px;
-      line-height: 1.4;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    header h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--text);
-    }
-
-    header p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .card {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #e2e8f0;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-    }
-
-    .card-subtitle {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: -8px;
-      margin-bottom: 12px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group:last-child {
-      margin-bottom: 0;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    input, textarea {
-      width: 100%;
-      background-color: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--primary);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .qty-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .qty-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .qty-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-
-    .qty-item label {
-      margin-bottom: 0;
-      color: var(--text);
-      font-size: 0.84rem;
-      flex: 1;
-    }
-
-    .qty-item input[type="number"] {
-      width: 72px;
-      text-align: center;
-      padding: 7px 6px;
-      font-weight: 600;
-    }
-
-    .check-item {
-      background-color: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .check-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .check-item-title {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .status-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .status-btn {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .status-btn.active-sim {
-      background-color: rgba(34, 197, 94, 0.2);
-      border-color: var(--ok);
-      color: #4ade80;
-    }
-
-    .status-btn.active-nao {
-      background-color: rgba(239, 68, 68, 0.2);
-      border-color: var(--nok);
-      color: #f87171;
-    }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-whatsapp {
-      background-color: #16a34a;
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .finalidade {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 16px;
-      line-height: 1.5;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: var(--ok);
-      color: #052e16;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 0.85rem;
-      display: none;
-      z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px 16px 48px; line-height: 1.4; }
+    .container { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
+    header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .card-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 14px; color: #e2e8f0; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .card-subtitle { font-size: 0.8rem; color: var(--muted); margin: -8px 0 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group:last-child { margin-bottom: 0; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, textarea { width: 100%; background: var(--card-2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; outline: none; }
+    input:focus, textarea:focus { border-color: var(--primary); }
+    .row-2, .qty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .qty-grid { grid-template-columns: 1fr; } }
+    .qty-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .qty-item label { margin: 0; color: var(--text); font-size: 0.84rem; flex: 1; }
+    .qty-item input[type="number"] { width: 72px; text-align: center; padding: 7px 6px; font-weight: 600; }
+    .check-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 9px; display: flex; flex-direction: column; gap: 8px; }
+    .check-item:last-child { margin-bottom: 0; }
+    .check-item-title { font-size: 0.88rem; font-weight: 500; }
+    .status-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .status-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .status-btn.active-sim { background: rgba(34, 197, 94, 0.2); border-color: var(--ok); color: #4ade80; }
+    .status-btn.active-nao { background: rgba(239, 68, 68, 0.2); border-color: var(--nok); color: #f87171; }
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .finalidade, footer { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.5; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ok); color: #052e16; font-weight: 700; padding: 10px 18px; border-radius: 99px; font-size: 0.85rem; display: none; z-index: 1000; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
   </style>
 </head>
 <body>
@@ -283,6 +60,197 @@
     </header>
 
     <form id="checklistForm">
-      <!-- 1. IDENTIFICAÇÃO DO POSTO -->
       <div class="card">
-        <div class="card-title">1. Identificação do
+        <div class="card-title">1. Identificação do Posto</div>
+        <div class="form-group"><label for="condominio">Condomínio / Posto *</label><input type="text" id="condominio" required /></div>
+        <div class="row-2">
+          <div class="form-group"><label for="dataInspecao">Data da inspeção *</label><input type="date" id="dataInspecao" required /></div>
+          <div class="form-group"><label for="horario">Horário *</label><input type="time" id="horario" required /></div>
+        </div>
+        <div class="form-group"><label for="operador">Operador do posto *</label><input type="text" id="operador" required /></div>
+        <div class="form-group"><label for="responsavel">Responsável pela inspeção *</label><input type="text" id="responsavel" required /></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Material Carga – Quantidades</div>
+        <div class="card-subtitle">Informar a quantidade existente de cada material no posto.</div>
+        <div id="materialGrid" class="qty-grid"></div>
+        <div class="row-2" style="margin-top: 12px;">
+          <div class="form-group"><label for="outrosDesc">Outros materiais (descrever)</label><input type="text" id="outrosDesc" /></div>
+          <div class="form-group"><label for="outrosQtd">Quantidade de outros</label><input type="number" id="outrosQtd" min="0" value="0" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Inspeção de Funcionamento</div>
+        <div class="card-subtitle">Marcar SIM ou NÃO para cada item.</div>
+        <div id="inspecaoList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Observações Gerais</div>
+        <div class="form-group"><textarea id="observacoes" rows="4" placeholder="Materiais faltantes, danificados, defeitos, manutenção ou divergências..."></textarea></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="btnSalvar">Salvar Inspeção</button>
+        <button type="button" class="btn btn-whatsapp" onclick="enviarWhatsApp()">Enviar Checklist no WhatsApp</button>
+        <button type="button" class="btn btn-secondary" onclick="limparFormulario()">Limpar / Nova Inspeção</button>
+      </div>
+    </form>
+
+    <div class="finalidade"><strong>FINALIDADE:</strong> Realizar a conferência do material carga, verificar as condições dos equipamentos e registrar a situação operacional da portaria.</div>
+    <footer>RondaGeo • Sucesso Serviços de Tecnologia • rondageoqr@gmail.com</footer>
+  </div>
+
+  <div id="toast" class="toast">Inspeção salva!</div>
+
+  <script>
+    const materiaisCarga = [
+      "Rádio HT", "Baterias de HT", "Carregadores de HT", "Lanternas", "Celulares corporativos",
+      "Carregadores de celular", "Controles de portões", "Chaves", "Telefone da portaria", "Computador",
+      "Monitores", "Nobreak", "Livro de ocorrência", "Livro de registro de visitantes",
+      "Livro de passagem de serviço", "Livro de controle de chaves", "Livro de controle de cadastro", "Cofre"
+    ];
+    const itensInspecao = [
+      "Câmeras funcionando?", "Ar-condicionado funcionando?", "Interfone funcionando?",
+      "Computador funcionando?", "Sistema de controle de acesso funcionando?", "Portões funcionando?",
+      "Rádios HT funcionando?", "Telefone da portaria funcionando?", "Iluminação da portaria funcionando?"
+    ];
+    const estadoInspecao = {};
+
+    function preencherDataHoraAtual() {
+      const agora = new Date();
+      document.getElementById("dataInspecao").value = agora.toISOString().slice(0, 10);
+      document.getElementById("horario").value = agora.toTimeString().slice(0, 5);
+    }
+
+    function renderizarMateriais() {
+      const grid = document.getElementById("materialGrid");
+      grid.innerHTML = materiaisCarga.map((nome, i) => `
+        <div class="qty-item"><label for="mat_${i}">${nome}</label><input type="number" id="mat_${i}" min="0" value="0" /></div>
+      `).join("");
+    }
+
+    function renderizarInspecao() {
+      const container = document.getElementById("inspecaoList");
+      container.innerHTML = itensInspecao.map((pergunta, i) => {
+        if (!estadoInspecao[i]) estadoInspecao[i] = "SIM";
+        return `
+          <div class="check-item">
+            <div class="check-item-title">${pergunta}</div>
+            <div class="status-group">
+              <button type="button" class="status-btn ${estadoInspecao[i] === "SIM" ? "active-sim" : ""}" onclick="setInspecao(${i}, 'SIM')">SIM</button>
+              <button type="button" class="status-btn ${estadoInspecao[i] === "NÃO" ? "active-nao" : ""}" onclick="setInspecao(${i}, 'NÃO')">NÃO</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    window.setInspecao = (i, v) => { estadoInspecao[i] = v; renderizarInspecao(); };
+
+    function coletarDados() {
+      return {
+        condominio: document.getElementById("condominio").value.trim(),
+        dataInspecao: document.getElementById("dataInspecao").value,
+        horario: document.getElementById("horario").value,
+        operador: document.getElementById("operador").value.trim(),
+        responsavel: document.getElementById("responsavel").value.trim(),
+        materiais: materiaisCarga.map((item, i) => ({ item, quantidade: Number(document.getElementById(`mat_${i}`).value) || 0 })),
+        outrosMateriais: document.getElementById("outrosDesc").value.trim(),
+        outrosQuantidade: Number(document.getElementById("outrosQtd").value) || 0,
+        inspecao: itensInspecao.map((item, i) => ({ item, status: estadoInspecao[i] || "SIM" })),
+        observacoes: document.getElementById("observacoes").value.trim(),
+        criadoEmLocal: new Date().toISOString()
+      };
+    }
+
+    function mostrarToast(msg, cor = "#22c55e") {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.backgroundColor = cor;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 3000);
+    }
+
+    document.getElementById("checklistForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dados = coletarDados();
+      const btn = document.getElementById("btnSalvar");
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+
+      const historico = JSON.parse(localStorage.getItem("rondageo_inspecoes") || "[]");
+      historico.push(dados);
+      localStorage.setItem("rondageo_inspecoes", JSON.stringify(historico));
+
+      if (window.salvarNoFirebase) {
+        try {
+          await window.salvarNoFirebase(dados);
+          mostrarToast("Salvo no Firebase e no telemóvel!");
+        } catch (err) {
+          console.error(err);
+          mostrarToast("Salvo no telemóvel (verifique as regras do Firestore).", "#f59e0b");
+        }
+      } else {
+        mostrarToast("Inspeção salva no telemóvel!");
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Salvar Inspeção";
+    });
+
+    window.enviarWhatsApp = () => {
+      const d = coletarDados();
+      if (!d.condominio || !d.operador || !d.responsavel) return alert("Preencha Condomínio/Posto, Operador e Responsável.");
+      let txt = `*RONDAGEO CHECKLIST — PORTARIA*\n🏢 *Posto:* ${d.condominio}\n📅 *Data:* ${d.dataInspecao} às ${d.horario}\n👤 *Operador:* ${d.operador}\n✅ *Responsável:* ${d.responsavel}\n\n*MATERIAL CARGA:*\n`;
+      d.materiais.forEach(m => { if (m.quantidade > 0) txt += `• ${m.item}: *${m.quantidade}*\n`; });
+      if (d.outrosMateriais) txt += `• ${d.outrosMateriais}: *${d.outrosQuantidade}*\n`;
+      txt += `\n*INSPEÇÃO:*\n`;
+      d.inspecao.forEach(ins => { txt += `${ins.status === "SIM" ? "✅" : "❌"} ${ins.item} *${ins.status}*\n`; });
+      if (d.observacoes) txt += `\n📝 *OBSERVAÇÕES:*\n${d.observacoes}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
+    };
+
+    window.limparFormulario = () => {
+      if (confirm("Limpar todos os campos para iniciar uma nova inspeção?")) {
+        document.getElementById("checklistForm").reset();
+        itensInspecao.forEach((_, i) => estadoInspecao[i] = "SIM");
+        preencherDataHoraAtual();
+        renderizarMateriais();
+        renderizarInspecao();
+      }
+    };
+
+    preencherDataHoraAtual();
+    renderizarMateriais();
+    renderizarInspecao();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDhnNAoYEUCsv39IIQv4baP47RJ4ZkmMqQ",
+      authDomain: "rondageo-visitantes.firebaseapp.com",
+      projectId: "rondageo-visitantes",
+      storageBucket: "rondageo-visitantes.firebasestorage.app",
+      messagingSenderId: "938307764956",
+      appId: "1:938307764956:web:b97b2368c03d8ad457ea19",
+      measurementId: "G-F6NRQGRFKQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.salvarNoFirebase = async (dados) => {
+      const docRef = await addDoc(collection(db, "inspecoes_portaria"), {
+        ...dados,
+        registradoEm: serverTimestamp()
+      });
+      return docRef.id;
+    };
+  </script>
+</body>
+</html>
