@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RondaGeo Checklist — Rondas Inteligentes</title>
+  <title>RondaGeo Checklist — Inventário e Inspeção da Portaria</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -12,10 +12,8 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #3b82f6;
-      --primary-hover: #2563eb;
       --ok: #22c55e;
       --nok: #ef4444;
-      --na: #64748b;
       --border: #334155;
     }
 
@@ -30,12 +28,12 @@
       background-color: var(--bg);
       color: var(--text);
       padding: 16px;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
       line-height: 1.4;
     }
 
     .container {
-      max-width: 600px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
@@ -47,7 +45,7 @@
     }
 
     header h1 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: 0.5px;
       color: var(--text);
@@ -68,13 +66,21 @@
     }
 
     .card-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 14px;
       color: #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 12px;
     }
 
     .form-group {
@@ -93,18 +99,18 @@
       font-weight: 500;
     }
 
-    input, select, textarea {
+    input, textarea {
       width: 100%;
       background-color: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       font-size: 0.95rem;
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus, textarea:focus {
       border-color: var(--primary);
     }
 
@@ -114,12 +120,52 @@
       gap: 10px;
     }
 
+    .qty-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .qty-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qty-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .qty-item label {
+      margin-bottom: 0;
+      color: var(--text);
+      font-size: 0.84rem;
+      flex: 1;
+    }
+
+    .qty-item input[type="number"] {
+      width: 72px;
+      text-align: center;
+      padding: 7px 6px;
+      font-weight: 600;
+    }
+
     .check-item {
       background-color: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .check-item:last-child {
@@ -127,15 +173,14 @@
     }
 
     .check-item-title {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      margin-bottom: 10px;
       color: var(--text);
     }
 
     .status-group {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
@@ -143,31 +188,25 @@
       background-color: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 9px 6px;
+      padding: 8px;
       border-radius: 8px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
     }
 
-    .status-btn.active-ok {
+    .status-btn.active-sim {
       background-color: rgba(34, 197, 94, 0.2);
       border-color: var(--ok);
       color: #4ade80;
     }
 
-    .status-btn.active-nok {
+    .status-btn.active-nao {
       background-color: rgba(239, 68, 68, 0.2);
       border-color: var(--nok);
       color: #f87171;
-    }
-
-    .status-btn.active-na {
-      background-color: rgba(100, 116, 139, 0.25);
-      border-color: var(--na);
-      color: #cbd5e1;
     }
 
     .actions {
@@ -204,6 +243,14 @@
       color: var(--muted);
     }
 
+    .finalidade {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -211,17 +258,18 @@
       transform: translateX(-50%);
       background-color: var(--ok);
       color: #052e16;
-      font-weight: 600;
+      font-weight: 700;
       padding: 10px 18px;
       border-radius: 99px;
       font-size: 0.85rem;
       display: none;
       z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
 
     footer {
       text-align: center;
-      margin-top: 24px;
+      margin-top: 18px;
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -230,36 +278,11 @@
 <body>
   <div class="container">
     <header>
-      <h1>RondaGeo Checklist</h1>
-      <p>Rondas Inteligentes • Sucesso Serviços de Tecnologia</p>
+      <h1>RONDAGEO CHECKLIST</h1>
+      <p>Inventário de Material Carga e Inspeção da Portaria</p>
     </header>
 
     <form id="checklistForm">
-      <!-- DADOS DO CLIENTE / IDENTIFICAÇÃO -->
+      <!-- 1. IDENTIFICAÇÃO DO POSTO -->
       <div class="card">
-        <div class="card-title">Identificação</div>
-
-        <div class="form-group">
-          <label for="cliente">Nome do Condomínio / Local *</label>
-          <input type="text" id="cliente" placeholder="Ex: Condomínio Residencial..." required />
-        </div>
-
-        <div class="form-group">
-          <label for="cnpj">CNPJ (opcional)</label>
-          <input type="text" id="cnpj" placeholder="00.000.000/0001-00" />
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="telefone">Telefone</label>
-            <input type="tel" id="telefone" placeholder="(11) 99999-9999" />
-          </div>
-          <div class="form-group">
-            <label for="torre">Torre / Setor *</label>
-            <select id="torre" required>
-              <option value="">Selecione...</option>
-              <option value="Área Comum / Portaria">Área Comum / Portaria</option>
-              <option value="Torre 01">Torre 01</option>
-              <option value="Torre 02">Torre 02</option>
-              <option value="Torre 03">Torre 03</option>
-              <option value="Torre 04">
+        <div class="card-title">1. Identificação do
