@@ -1,11 +1,9 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RondaGeo Checklist — Rondas Inteligente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RondaGeo Checklist — Rondas Inteligentes</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -13,231 +11,255 @@
       --card-2: #0b1220;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
-      --accent: #38bdf8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
       --ok: #22c55e;
+      --nok: #ef4444;
+      --na: #64748b;
+      --border: #334155;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      margin: 0;
-      padding: 20px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
+      padding: 16px;
+      padding-bottom: 40px;
+      line-height: 1.4;
     }
 
-    .app {
-      max-width: 560px;
+    .container {
+      max-width: 600px;
       margin: 0 auto;
     }
 
-    .header {
-      background: var(--card);
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text);
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background-color: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    h1 {
-      margin: 0 0 4px;
-      font-size: 1.25rem;
-    }
-
-    .sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .form {
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #e2e8f0;
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    input {
-      flex: 1;
-      padding: 12px;
-      border-radius: 10px;
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background-color: var(--card-2);
       border: 1px solid var(--border);
-      background: var(--card-2);
       color: var(--text);
+      padding: 11px 12px;
+      border-radius: 8px;
       font-size: 0.95rem;
+      outline: none;
     }
 
-    button {
-      padding: 12px 14px;
-      border-radius: 10px;
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-item {
+      background-color: var(--card-2);
       border: 1px solid var(--border);
-      background: var(--card);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .check-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-item-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 10px;
       color: var(--text);
+    }
+
+    .status-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .status-btn {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
     }
 
-    button.primary {
-      background: var(--accent);
-      color: #062033;
-      border-color: var(--accent);
+    .status-btn.active-ok {
+      background-color: rgba(34, 197, 94, 0.2);
+      border-color: var(--ok);
+      color: #4ade80;
     }
 
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .status-btn.active-nok {
+      background-color: rgba(239, 68, 68, 0.2);
+      border-color: var(--nok);
+      color: #f87171;
     }
 
-    .item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .item label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .item.done span {
-      text-decoration: line-through;
-      color: var(--ok);
+    .status-btn.active-na {
+      background-color: rgba(100, 116, 139, 0.25);
+      border-color: var(--na);
+      color: #cbd5e1;
     }
 
     .actions {
       display: flex;
-      gap: 8px;
-      margin-top: 14px;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
     }
 
-    .danger {
-      background: #450a0a;
-      border-color: #7f1d1d;
-      color: #fecaca;
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background-color: #16a34a;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--ok);
+      color: #052e16;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 1000;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <main class="app">
-    <section class="header">
+  <div class="container">
+    <header>
       <h1>RondaGeo Checklist</h1>
-      <p class="sub">Rondas Inteligente — conferência rápida de pontos</p>
-    </section>
+      <p>Rondas Inteligentes • Sucesso Serviços de Tecnologia</p>
+    </header>
 
-    <form class="form" id="addForm">
-      <input id="itemInput" type="text" placeholder="Ex.: Portaria principal, Guarita, Fundos..." required />
-      <button class="primary" type="submit">Adicionar</button>
-    </form>
+    <form id="checklistForm">
+      <!-- DADOS DO CLIENTE / IDENTIFICAÇÃO -->
+      <div class="card">
+        <div class="card-title">Identificação</div>
 
-    <section class="list" id="list"></section>
+        <div class="form-group">
+          <label for="cliente">Nome do Condomínio / Local *</label>
+          <input type="text" id="cliente" placeholder="Ex: Condomínio Residencial..." required />
+        </div>
 
-    <div class="actions">
-      <button id="clearDone" type="button">Limpar concluídos</button>
-      <button id="resetAll" class="danger" type="button">Resetar padrão</button>
-    </div>
-  </main>
+        <div class="form-group">
+          <label for="cnpj">CNPJ (opcional)</label>
+          <input type="text" id="cnpj" placeholder="00.000.000/0001-00" />
+        </div>
 
-  <script>
-    const STORAGE_KEY = "rondageo_checklist_v1";
-    const DEFAULT_ITEMS = [
-      { id: "1", text: "Portaria e iluminação externa", done: false },
-      { id: "2", text: "Câmeras e sensores ativos", done: false },
-      { id: "3", text: "Acesso de veículos e visitantes", done: false }
-    ];
-
-    const listEl = document.getElementById("list");
-    const formEl = document.getElementById("addForm");
-    const inputEl = document.getElementById("itemInput");
-
-    function loadItems() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return DEFAULT_ITEMS.slice();
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_ITEMS.slice();
-      } catch {
-        return DEFAULT_ITEMS.slice();
-      }
-    }
-
-    function saveItems(items) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    }
-
-    let items = loadItems();
-
-    function render() {
-      listEl.innerHTML = "";
-      items.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "item" + (item.done ? " done" : "");
-
-        const label = document.createElement("label");
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = Boolean(item.done);
-        checkbox.addEventListener("change", () => {
-          item.done = checkbox.checked;
-          saveItems(items);
-          render();
-        });
-
-        const text = document.createElement("span");
-        text.textContent = item.text;
-
-        label.appendChild(checkbox);
-        label.appendChild(text);
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.textContent = "X";
-        delBtn.addEventListener("click", () => {
-          items = items.filter((i) => i.id !== item.id);
-          saveItems(items);
-          render();
-        });
-
-        row.appendChild(label);
-        row.appendChild(delBtn);
-        listEl.appendChild(row);
-      });
-    }
-
-    formEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const value = inputEl.value.trim();
-      if (!value) return;
-      items.unshift({ id: String(Date.now()), text: value, done: false });
-      saveItems(items);
-      inputEl.value = "";
-      render();
-    });
-
-    document.getElementById("clearDone").addEventListener("click", () => {
-      items = items.filter((i) => !i.done);
-      saveItems(items);
-      render();
-    });
-
-    document.getElementById("resetAll").addEventListener("click", () => {
-      items = DEFAULT_ITEMS.slice();
-      saveItems(items);
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" placeholder="(11) 99999-9999" />
+          </div>
+          <div class="form-group">
+            <label for="torre">Torre / Setor *</label>
+            <select id="torre" required>
+              <option value="">Selecione...</option>
+              <option value="Área Comum / Portaria">Área Comum / Portaria</option>
+              <option value="Torre 01">Torre 01</option>
+              <option value="Torre 02">Torre 02</option>
+              <option value="Torre 03">Torre 03</option>
+              <option value="Torre 04">
