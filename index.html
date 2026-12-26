@@ -10,9 +10,9 @@
     body{background:var(--bg);color:var(--text);padding:16px 16px 48px;line-height:1.4}
     .container{max-width:680px;margin:0 auto}
     header{text-align:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-    .brand{display:inline-flex;align-items:center;gap:10px;justify-content:center}
-    .logo-box{width:50px;height:50px;border-radius:14px;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
-    .logo-box img{width:100%;height:100%;object-fit:cover;display:none}
+    .brand{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .logo-box{width:168px;height:96px;border-radius:14px;background:#0b1220;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .logo-box img{width:100%;height:100%;object-fit:contain;display:block}
     header h1{font-size:1.3rem;letter-spacing:.4px}
     header p{font-size:.84rem;color:var(--muted);margin-top:4px}
     .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:14px}
@@ -48,8 +48,8 @@
     <header>
       <div class="brand">
         <div class="logo-box" aria-hidden="true">
-          <img id="logoImg" src="./logo.png" alt="Logo RondaGeo" onload="this.style.display='block';document.getElementById('logoSvg').style.display='none'" onerror="this.style.display='none'" />
-          <svg id="logoSvg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <img id="logoImg" src="./logo.png" alt="RondaGeo — Rondas Inteligente" onerror="this.style.display='none';document.getElementById('logoSvg').style.display='block'" />
+          <svg id="logoSvg" style="display:none" width="44" height="44" viewBox="0 0 28 28" fill="none">
             <path d="M14 2.5L23.5 6.5V13.8C23.5 19.9 19.4 24.4 14 26C8.6 24.4 4.5 19.9 4.5 13.8V6.5L14 2.5Z" stroke="#60a5fa" stroke-width="2.1" fill="#1d4ed8" fill-opacity=".28"/>
             <path d="M9.8 14.3L12.7 17.2L18.6 11.2" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -85,70 +85,4 @@
           <div class="form-group"><label for="operador">Operador do posto *</label><input id="operador" required /></div>
           <div class="form-group"><label for="responsavel">Responsável pela inspeção *</label><input id="responsavel" required /></div>
         </div>
-        <div class="card"><div class="card-title">2. Material Carga – Quantidades</div>
-          <div class="card-subtitle">Informar a quantidade existente no posto.</div>
-          <div id="materialGrid" class="qty-grid"></div>
-          <div class="row-2" style="margin-top:12px">
-            <div class="form-group"><label for="outrosDesc">Outros materiais</label><input id="outrosDesc" /></div>
-            <div class="form-group"><label for="outrosQtd">Quantidade</label><input type="number" id="outrosQtd" min="0" value="0" /></div>
-          </div>
-        </div>
-        <div class="card"><div class="card-title">3. Inspeção de Funcionamento</div><div id="inspecaoList"></div></div>
-        <div class="card"><div class="card-title">4. Observações Gerais</div><textarea id="observacoes" rows="4"></textarea></div>
-        <div class="actions">
-          <button type="submit" class="btn btn-primary" id="btnSalvar">Salvar Inspeção</button>
-          <button type="button" class="btn btn-whatsapp" onclick="enviarWhatsApp()">Enviar Checklist no WhatsApp</button>
-          <button type="button" class="btn btn-secondary" onclick="limparFormulario()">Limpar / Nova Inspeção</button>
-        </div>
-      </form>
-    </section>
-
-    <div class="finalidade"><strong>FINALIDADE:</strong> Conferir material carga, equipamentos e situação operacional da portaria.</div>
-    <footer>RondaGeo • rondageoqr@gmail.com • (11) 98126-2401 • CNPJ: 70.594.133/0001-19</footer>
-  </div>
-  <div id="toast" class="toast">Inspeção salva!</div>
-  <script>
-    const materiaisCarga=["Rádio HT","Baterias de HT","Carregadores de HT","Lanternas","Celulares corporativos","Carregadores de celular","Controles de portões","Chaves","Telefone da portaria","Computador","Monitores","Nobreak","Livro de ocorrência","Livro de registro de visitantes","Livro de passagem de serviço","Livro de controle de chaves","Livro de controle de cadastro","Cofre"];
-    const itensInspecao=["Câmeras funcionando?","Ar-condicionado funcionando?","Interfone funcionando?","Computador funcionando?","Sistema de controle de acesso funcionando?","Portões funcionando?","Rádios HT funcionando?","Telefone da portaria funcionando?","Iluminação da portaria funcionando?"];
-    const estadoInspecao={};
-
-    function atualizarSessaoUI(){
-      const sessao=JSON.parse(localStorage.getItem("rondageo_sessao")||"null");
-      const logado=Boolean(sessao&&sessao.email);
-      loginBox.classList.toggle("hidden",logado);
-      appBox.classList.toggle("hidden",!logado);
-      if(logado) usuarioAtivo.textContent=`Operador: ${sessao.email}`;
-    }
-
-    loginForm.addEventListener("submit",e=>{
-      e.preventDefault();
-      const email=loginEmail.value.trim();
-      const senha=loginSenha.value.trim();
-      if(!email||senha.length<4){loginErro.style.display="block";return}
-      loginErro.style.display="none";
-      localStorage.setItem("rondageo_sessao",JSON.stringify({email,entrouEm:new Date().toISOString()}));
-      atualizarSessaoUI();
-    });
-
-    window.sairSessao=()=>{localStorage.removeItem("rondageo_sessao");atualizarSessaoUI()};
-
-    function preencherDataHoraAtual(){const a=new Date();dataInspecao.value=a.toISOString().slice(0,10);horario.value=a.toTimeString().slice(0,5)}
-    function renderizarMateriais(){materialGrid.innerHTML=materiaisCarga.map((n,i)=>`<div class="qty-item"><label for="mat_${i}">${n}</label><input type="number" id="mat_${i}" min="0" value="0" /></div>`).join("")}
-    function renderizarInspecao(){inspecaoList.innerHTML=itensInspecao.map((p,i)=>{if(!estadoInspecao[i])estadoInspecao[i]="SIM";return `<div class="check-item"><div class="check-item-title">${p}</div><div class="status-group"><button type="button" class="status-btn ${estadoInspecao[i]==="SIM"?"active-sim":""}" onclick="setInspecao(${i},'SIM')">SIM</button><button type="button" class="status-btn ${estadoInspecao[i]==="NÃO"?"active-nao":""}" onclick="setInspecao(${i},'NÃO')">NÃO</button></div></div>`}).join("")}
-    window.setInspecao=(i,v)=>{estadoInspecao[i]=v;renderizarInspecao()};
-    function coletarDados(){const s=JSON.parse(localStorage.getItem("rondageo_sessao")||"{}");return{usuarioLogin:s.email||"",condominio:condominio.value.trim(),dataInspecao:dataInspecao.value,horario:horario.value,operador:operador.value.trim(),responsavel:responsavel.value.trim(),materiais:materiaisCarga.map((item,i)=>({item,quantidade:Number(document.getElementById(`mat_${i}`).value)||0})),outrosMateriais:outrosDesc.value.trim(),outrosQuantidade:Number(outrosQtd.value)||0,inspecao:itensInspecao.map((item,i)=>({item,status:estadoInspecao[i]||"SIM"})),observacoes:observacoes.value.trim(),criadoEmLocal:new Date().toISOString()}}
-    function mostrarToast(m,c="#22c55e"){toast.textContent=m;toast.style.backgroundColor=c;toast.style.display="block";setTimeout(()=>toast.style.display="none",3000)}
-    checklistForm.addEventListener("submit",async e=>{e.preventDefault();const d=coletarDados();btnSalvar.disabled=true;btnSalvar.textContent="Salvando...";const h=JSON.parse(localStorage.getItem("rondageo_inspecoes")||"[]");h.push(d);localStorage.setItem("rondageo_inspecoes",JSON.stringify(h));if(window.salvarNoFirebase){try{await window.salvarNoFirebase(d);mostrarToast("Salvo no Firebase e no telemóvel!")}catch{mostrarToast("Salvo no telemóvel (verifique regras do Firestore)","#f59e0b")}}else{mostrarToast("Inspeção salva no telemóvel!")}btnSalvar.disabled=false;btnSalvar.textContent="Salvar Inspeção"});
-    window.enviarWhatsApp=()=>{const d=coletarDados();if(!d.condominio||!d.operador||!d.responsavel)return alert("Preencha Condomínio/Posto, Operador e Responsável.");let t=`*RONDAGEO CHECKLIST — PORTARIA*\n🏢 *Posto:* ${d.condominio}\n📅 *Data:* ${d.dataInspecao} às ${d.horario}\n👤 *Operador:* ${d.operador}\n✅ *Responsável:* ${d.responsavel}\n\n*MATERIAL CARGA:*\n`;d.materiais.forEach(m=>{if(m.quantidade>0)t+=`• ${m.item}: *${m.quantidade}*\n`});if(d.outrosMateriais)t+=`• ${d.outrosMateriais}: *${d.outrosQuantidade}*\n`;t+=`\n*INSPEÇÃO:*\n`;d.inspecao.forEach(x=>{t+=`${x.status==="SIM"?"✅":"❌"} ${x.item} *${x.status}*\n`});if(d.observacoes)t+=`\n📝 *OBSERVAÇÕES:*\n${d.observacoes}`;window.open(`https://wa.me/?text=${encodeURIComponent(t)}`,"_blank")};
-    window.limparFormulario=()=>{if(confirm("Limpar todos os campos?")){checklistForm.reset();itensInspecao.forEach((_,i)=>estadoInspecao[i]="SIM");preencherDataHoraAtual();renderizarMateriais();renderizarInspecao()}};
-    atualizarSessaoUI();preencherDataHoraAtual();renderizarMateriais();renderizarInspecao();
-  </script>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    const app = initializeApp({apiKey:"AIzaSyDhnNAoYEUCsv39IIQv4baP47RJ4ZkmMqQ",authDomain:"rondageo-visitantes.firebaseapp.com",projectId:"rondageo-visitantes",storageBucket:"rondageo-visitantes.firebasestorage.app",messagingSenderId:"938307764956",appId:"1:938307764956:web:b97b2368c03d8ad457ea19",measurementId:"G-F6NRQGRFKQ"});
-    const db = getFirestore(app);
-    window.salvarNoFirebase = async d => (await addDoc(collection(db,"inspecoes_portaria"),{...d,registradoEm:serverTimestamp()})).id;
-  </script>
-</body>
-</html>
+        <div class
