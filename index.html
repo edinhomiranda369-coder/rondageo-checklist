@@ -3,149 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RondaGeo Checklist</title>
+  <title>RondaGeo — Teste de Rádio HT</title>
   <style>
-    :root{--bg:#0f172a;--card:#1e293b;--c2:#0b1220;--tx:#f8fafc;--mut:#94a3b8;--pri:#3b82f6;--ok:#22c55e;--nok:#ef4444;--bd:#334155}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-    body{background:var(--bg);color:var(--tx);padding:16px 16px 48px}
-    .wrap{max-width:680px;margin:0 auto}
-    header{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
-    .logo-box{width:170px;height:94px;margin:0 auto 8px;border-radius:12px;background:var(--c2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .logo-box img{width:100%;height:100%;object-fit:contain}
-    header h1{font-size:1.25rem}
-    .sub{color:#60a5fa;font-size:.86rem;font-weight:600;margin-top:2px}
-    .desc{color:var(--mut);font-size:.82rem;margin-top:4px}
-    .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
-    .title{font-size:.9rem;font-weight:700;text-transform:uppercase;border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:10px}
-    .fg{margin-bottom:10px}.fg:last-child{margin-bottom:0}
-    label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:4px}
-    input,textarea{width:100%;background:var(--c2);border:1px solid var(--bd);color:var(--tx);padding:9px;border-radius:8px;font-size:.94rem}
-    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    @media(max-width:480px){.g2{grid-template-columns:1fr}}
-    .qty{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--c2);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
-    .qty label{margin:0;color:var(--tx);font-size:.83rem}
-    .qty input{width:70px;text-align:center;padding:6px}
-    .chk{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px}
-    .btns2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-    .st{padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--mut);font-weight:700;cursor:pointer}
-    .on-s{background:rgba(34,197,94,.2);border-color:var(--ok);color:#4ade80}
-    .on-n{background:rgba(239,68,68,.2);border-color:var(--nok);color:#f87171}
-    .acts{display:flex;flex-direction:column;gap:9px;margin-top:8px}
-    .btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
-    .b-pri{background:var(--pri);color:#fff}.b-rep{background:#0284c7;color:#fff}.b-xls{background:#16a34a;color:#fff}
-    .b-sec{background:transparent;border:1px solid var(--bd);color:var(--mut)}
-    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.82rem;color:var(--mut)}
-    .mini{padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
-    .err{color:#f87171;font-size:.82rem;display:none;margin-top:6px}
-    .hide{display:none}
-    .rep{white-space:pre-wrap;background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:12px;font-size:.85rem}
-    footer{text-align:center;color:var(--mut);font-size:.78rem;margin-top:18px}
-    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ok);color:#052e16;font-weight:700;padding:10px 18px;border-radius:99px;display:none}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="logo-box">
-        <img src="./logo.png" alt="Logo RondaGeo" onerror="this.style.display='none';svgLogo.style.display='block'" />
-        <svg id="svgLogo" style="display:none" width="42" height="42" viewBox="0 0 28 28" fill="none">
-          <path d="M14 2.5L23.5 6.5V13.8C23.5 19.9 19.4 24.4 14 26C8.6 24.4 4.5 19.9 4.5 13.8V6.5L14 2.5Z" stroke="#60a5fa" stroke-width="2.1" fill="#1d4ed8" fill-opacity=".3"/>
-          <path d="M9.8 14.3L12.7 17.2L18.6 11.2" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <h1>RONDAGEO CHECKLIST</h1>
-      <div class="sub">Sucesso Serviços de Tecnologia apresenta</div>
-      <div class="desc">Materiais, Equipamentos, Observações e Identificação</div>
-    </header>
-
-    <section id="loginBox" class="card">
-      <div class="title">Acesso do Operador</div>
-      <form id="loginForm">
-        <div class="fg"><label>E-mail *</label><input type="email" id="lEmail" required placeholder="rondageoqr@gmail.com" /></div>
-        <div class="fg"><label>Código / Senha *</label><input type="password" id="lPass" required placeholder="1234" /></div>
-        <div id="lErr" class="err">Informe e-mail e senha com 4+ caracteres.</div>
-        <div class="acts"><button class="btn b-pri" type="submit">Entrar</button></div>
-      </form>
-    </section>
-
-    <section id="appBox" class="hide">
-      <div class="top"><span id="who"></span><button class="mini" type="button" onclick="logout()">Sair</button></div>
-      <form id="formCheck">
-        <div class="card">
-          <div class="title">1. Controle de Materiais – Quantidade</div>
-          <div id="mats" class="g2"></div>
-          <div class="g2" style="margin-top:10px">
-            <div class="fg"><label>Outros materiais</label><input id="outDesc" /></div>
-            <div class="fg"><label>Quantidade</label><input type="number" id="outQtd" min="0" value="0" /></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="title">2. Inspeção de Equipamentos</div>
-          <div id="eqps"></div>
-        </div>
-
-        <div class="card">
-          <div class="title">3. Observações</div>
-          <div class="fg"><label>Materiais faltantes</label><textarea id="oFalta" rows="2"></textarea></div>
-          <div class="fg"><label>Equipamentos danificados</label><textarea id="oDanos" rows="2"></textarea></div>
-          <div class="fg"><label>Necessidade de manutenção</label><textarea id="oManut" rows="2"></textarea></div>
-          <div class="fg"><label>Outras informações</label><textarea id="oOutras" rows="2"></textarea></div>
-        </div>
-
-        <div class="card">
-          <div class="title">4. Identificação</div>
-          <div class="fg"><label>Condomínio *</label><input id="cond" required /></div>
-          <div class="fg"><label>Funcionário responsável *</label><input id="resp" required /></div>
-          <div class="g2">
-            <div class="fg"><label>Data</label><input type="date" id="dt" required /></div>
-            <div class="fg"><label>Horário</label><input type="time" id="hr" required /></div>
-          </div>
-        </div>
-
-        <div class="acts">
-          <button class="btn b-pri" id="btnSave" type="submit">SALVAR CHECKLIST</button>
-          <button class="btn b-rep" type="button" onclick="report()">GERAR RELATÓRIO</button>
-          <button class="btn b-xls" type="button" onclick="exportCsv()">EXPORTAR PARA EXCEL</button>
-          <button class="btn b-sec" type="button" onclick="resetForm()">Limpar</button>
-        </div>
-      </form>
-      <div id="repBox" class="rep hide"></div>
-    </section>
-
-    <footer>RondaGeo • rondageoqr@gmail.com • (11) 98126-2401 • CNPJ: 70.594.133/0001-19</footer>
-  </div>
-  <div id="toast" class="toast"></div>
-
-  <script>
-    const MATS=["Rádio HT","Baterias HT","Carregadores HT","Lanternas","Celulares corporativos","Carregadores de celular","Controles de portão","Chaves","Telefones","Cadeiras","Computadores","Monitores CFTV","Nobreak"];
-    const EQPS=["Câmeras CFTV","Ar-condicionado","Interfone","Computador","Controle de acesso","Portões","Rádios","Telefone","Iluminação"];
-    const st={};
-    const showToast=(m,c="#22c55e")=>{toast.textContent=m;toast.style.background=c;toast.style.display="block";setTimeout(()=>toast.style.display="none",2600)};
-    const syncAuth=()=>{const s=JSON.parse(localStorage.getItem("rg_sess")||"null");const ok=!!(s&&s.email);loginBox.classList.toggle("hide",ok);appBox.classList.toggle("hide",!ok);if(ok)who.textContent="Operador: "+s.email};
-    loginForm.onsubmit=e=>{e.preventDefault();const email=lEmail.value.trim(),p=lPass.value.trim();if(!email||p.length<4){lErr.style.display="block";return}lErr.style.display="none";localStorage.setItem("rg_sess",JSON.stringify({email}));syncAuth()};
-    window.logout=()=>{localStorage.removeItem("rg_sess");syncAuth()};
-    const setNow=()=>{const n=new Date();dt.value=n.toISOString().slice(0,10);hr.value=n.toTimeString().slice(0,5)};
-    const render=()=>{
-      mats.innerHTML=MATS.map((m,i)=>`<div class="qty"><label>${m}</label><input type="number" id="m_${i}" min="0" value="0"></div>`).join("");
-      eqps.innerHTML=EQPS.map((q,i)=>{st[i]=st[i]||"SIM";return `<div class="chk"><div>${q}</div><div class="btns2"><button type="button" class="st ${st[i]==="SIM"?"on-s":""}" onclick="pick(${i},'SIM')">SIM</button><button type="button" class="st ${st[i]==="NÃO"?"on-n":""}" onclick="pick(${i},'NÃO')">NÃO</button></div></div>`}).join("");
-    };
-    window.pick=(i,v)=>{st[i]=v;render()};
-    const data=()=>{
-      const s=JSON.parse(localStorage.getItem("rg_sess")||"{}");
-      return {operadorLogin:s.email||"",empresa:"Sucesso Serviços de Tecnologia",condominio:cond.value.trim(),responsavel:resp.value.trim(),data:dt.value,horario:hr.value,materiais:MATS.map((item,i)=>({item,qtd:+document.getElementById("m_"+i).value||0})),outros:outDesc.value.trim(),outrosQtd:+outQtd.value||0,inspecao:EQPS.map((item,i)=>({item,status:st[i]||"SIM"})),obs:{faltantes:oFalta.value.trim(),danificados:oDanos.value.trim(),manutencao:oManut.value.trim(),outras:oOutras.value.trim()}};
-    };
-    window.report=()=>{const d=data();repBox.textContent=`RONDAGEO CHECKLIST\nSucesso Serviços de Tecnologia apresenta\n\n4. IDENTIFICAÇÃO\nCondomínio: ${d.condominio||"-"}\nResponsável: ${d.responsavel||"-"}\nData/Hora: ${d.data} ${d.horario}\n\n1. MATERIAIS\n`+d.materiais.map(x=>`- ${x.item}: ${x.qtd}`).join("\n")+`\n- Outros: ${d.outros||"-"} (${d.outrosQtd})\n\n2. INSPEÇÃO\n`+d.inspecao.map(x=>`- ${x.item}: ${x.status}`).join("\n")+`\n\n3. OBSERVAÇÕES\nFaltantes: ${d.obs.faltantes||"-"}\nDanificados: ${d.obs.danificados||"-"}\nManutenção: ${d.obs.manutencao||"-"}\nOutras: ${d.obs.outras||"-"}`;repBox.classList.remove("hide");showToast("Relatório gerado!","#38bdf8")};
-    window.exportCsv=()=>{const d=data();const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const rows=[["Campo","Valor"],["Empresa",d.empresa],["Condomínio",d.condominio],["Responsável",d.responsavel],["Data",d.data],["Horário",d.horario],...d.materiais.map(x=>["Material: "+x.item,x.qtd]),["Outros",`${d.outros} (${d.outrosQtd})`],...d.inspecao.map(x=>["Inspeção: "+x.item,x.status]),["Faltantes",d.obs.faltantes],["Danificados",d.obs.danificados],["Manutenção",d.obs.manutencao],["Outras",d.obs.outras]];const csv="\uFEFF"+rows.map(r=>r.map(q).join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download=`rondageo-${d.data||"checklist"}.csv`;a.click();showToast("CSV exportado!")};
-    formCheck.onsubmit=async e=>{e.preventDefault();const d=data();btnSave.disabled=true;const h=JSON.parse(localStorage.getItem("rg_hist")||"[]");h.push(d);localStorage.setItem("rg_hist",JSON.stringify(h));if(window.saveCloud){try{await window.saveCloud(d);showToast("Salvo no Firebase!")}catch{showToast("Salvo no aparelho","#f59e0b")}}else showToast("Salvo no aparelho!");btnSave.disabled=false};
-    window.resetForm=()=>{if(confirm("Limpar campos?")){formCheck.reset();EQPS.forEach((_,i)=>st[i]="SIM");setNow();render();repBox.classList.add("hide")}};
-    syncAuth();setNow();render();
-  </script>
-  <script type="module">
-    import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    const db=getFirestore(initializeApp({apiKey:"AIzaSyDhnNAoYEUCsv39IIQv4baP47RJ4ZkmMqQ",authDomain:"rondageo-visitantes.firebaseapp.com",projectId:"rondageo-visitantes",storageBucket:"rondageo-visitantes.firebasestorage.app",messagingSenderId:"938307764956",appId:"1:938307764956:web:b97b2368c03d8ad457ea19",measurementId:"G-F6NRQGRFKQ"}));
-    window.saveCloud=d=>addDoc(collection(db,"inspecoes_portaria"),{...d,registradoEm:serverTimestamp()});
-  </script>
-</body>
-</html>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --brand-green: #16a34a;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .topbar {
+      background: #0f172a; color: #fff; padding: 14px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 3px solid var(--brand-green);
+    }
+    .brand-title { font-weight: 700; font-size: 1.05rem; }
+    .brand-sub { font-size: 0.8rem; color: #94a3b8; }
+    .company-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: #cbd5e1; margin-top: 4px; }
+    .company-meta a { color: #93c5fd; text-decoration: underline; white-space: nowrap; }
+    .pill {
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    .pill-admin {
+      background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .print-header {
+      display: none; justify-content: space-between; align-items: flex-start;
+      border-bottom: 2px solid var(--brand-green); padding-bottom: 10px; margin-bottom: 14px; gap: 12px;
+    }
+    .print-header h1 { margin: 0; font-size: 1.25rem; color: #0f172a; }
+    .print-header .tagline { margin: 2px 0 0; font-size: 0.85rem; color: #15803d; font-weight: 700; }
+    .print-header .meta { text-align: right; font-size: 0.8rem; color: #334155; line-height: 1.45; }
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
+    .kpi-val.red { color: var(--danger); }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .section-sub { font-size: 0.84rem; color: var(--muted); margin: 2px 0 0; }
+    .badge-count {
+      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input[type="date"], input[type="text"], input[type="password"] {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text);
+    }
+    .shift-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .shift-btn {
+      padding: 5px 10px; font-size: 0.78rem; border-radius: 6px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155
