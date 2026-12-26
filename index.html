@@ -12,63 +12,418 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #2563eb;
-      --primary-hover: #1d4ed8;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
-      --brand-green: #16a34a;
+      --green: #16a34a;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
     .topbar {
-      background: #0f172a; color: #fff; padding: 14px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      border-bottom: 3px solid var(--brand-green);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--green);
     }
-    .brand-title { font-weight: 700; font-size: 1.05rem; }
-    .brand-sub { font-size: 0.8rem; color: #94a3b8; }
-    .company-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: #cbd5e1; margin-top: 4px; }
-    .company-meta a { color: #93c5fd; text-decoration: underline; white-space: nowrap; }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .company-meta {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 4px;
+    }
+
     .pill {
-      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
+
     .pill-admin {
-      background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(147, 197, 253, 0.45);
-      padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
-    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+
+    .container {
+      max-width: 1180px;
+      margin: 18px auto;
+      padding: 0 14px 36px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .print-header {
-      display: none; justify-content: space-between; align-items: flex-start;
-      border-bottom: 2px solid var(--brand-green); padding-bottom: 10px; margin-bottom: 14px; gap: 12px;
+
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
     }
-    .print-header h1 { margin: 0; font-size: 1.25rem; color: #0f172a; }
-    .print-header .tagline { margin: 2px 0 0; font-size: 0.85rem; color: #15803d; font-weight: 700; }
-    .print-header .meta { text-align: right; font-size: 0.8rem; color: #334155; line-height: 1.45; }
-    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
-    .kpi-val.red { color: var(--danger); }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
-    .section-sub { font-size: 0.84rem; color: var(--muted); margin: 2px 0 0; }
-    .badge-count {
-      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 6px;
     }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    input[type="date"], input[type="text"], input[type="password"] {
-      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text);
+
+    .kpi-val.red {
+      color: var(--danger);
     }
-    .shift-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input[type="date"],
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .shift-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
     .shift-btn {
-      padding: 5px 10px; font-size: 0.78rem; border-radius: 6px;
-      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .condos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+      gap: 8px;
+    }
+
+    .condo-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .condo-btn.selected {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 6px;
+      text-align: center;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    th.vert {
+      height: 78px;
+      width: 34px;
+      min-width: 34px;
+    }
+
+    th.vert span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      font-size: 0.72rem;
+    }
+
+    td.fail-cell {
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .lock-box {
+      max-width: 420px;
+      margin: 60px auto;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    .admin-only {
+      display: none !important;
+    }
+
+    body.modo-admin .admin-only {
+      display: inline-flex !important;
+    }
+
+    .status-msg {
+      font-size: 0.84rem;
+      margin-top: 8px;
+      color: #334155;
+    }
+
+    .status-msg.err {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+
+    @media print {
+      .topbar,
+      .no-print,
+      .admin-only {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="container">
+    <div class="card lock-box">
+      <img
+        src="https://kvncyptuadnuubtsprec.supabase.co/storage/v1/object/public/logos/file_00000000c47c920eb467a4678591750c.png"
+        alt="RondaGeo"
+        style="display:block;max-width:220px;width:100%;margin:0 auto 12px;border-radius:8px;"
+      />
+      <h2 style="margin:0 0 6px;">RondaGeo — Rondas Inteligentes</h2>
+      <p id="lockClientLabel" style="color:#64748b;font-size:0.84rem;"></p>
+      <p class="company-meta" style="color:#475569;">
+        <span>CNPJ: <strong>70.594.133/0001-19</strong></span>
+        <span>(11) 98126-2401</span>
+        <span>rondageoqr@gmail.com</span>
+      </p>
+      <form id="loginForm" style="margin-top:14px;">
+        <label for="pinInput">Senha do condomínio</label>
+        <input id="pinInput" type="password" placeholder="Digite a senha" autocomplete="current-password" />
+        <div class="actions-bar" style="justify-content:flex-start;">
+          <button id="unlockBtn" class="btn btn-primary" type="submit">Entrar</button>
+        </div>
+      </form>
+      <p id="lockError" style="color:var(--danger);font-size:0.84rem;"></p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="hide">
+    <header class="topbar">
+      <div>
+        <div class="brand-title" id="headerTitle">RondaGeo — Teste de Rádio HT</div>
+        <div class="company-meta">
+          <span>CNPJ: <strong>70.594.133/0001-19</strong></span>
+          <span>Tel: (11) 98126-2401</span>
+          <span>rondageoqr@gmail.com</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill">● Supabase</span>
+        <span class="pill-admin admin-only">Modo Admin</span>
+        <button id="adminBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Admin</button>
+        <button id="lockBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Bloquear</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="grid-3">
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Testes realizados</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Total de falhas (X)</div>
+          <div class="kpi-val red" id="kpiFalhas">0</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Mais falhas no mês</div>
+          <div class="kpi-val" id="kpiTopCondo" style="font-size:1.25rem;">—</div>
+          <div id="kpiTopCount" style="color:#64748b;font-size:0.82rem;">0 falha(s)</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 style="margin:0;font-size:1.05rem;">Histórico Mensal (Modelo Planilha)</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" class="no-print">
+            <button type="button" class="btn btn-soft admin-only" id="csvBtn">Exportar CSV (Excel)</button>
+            <button type="button" class="btn btn-soft admin-only" id="pdfBtn">Imprimir / Salvar PDF</button>
+            <button type="button" class="btn btn-danger-soft admin-only" id="resetBtn">Apagar tudo</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+        <p id="statusMsg" class="status-msg"></p>
+      </section>
+
+      <section class="card no-print">
+        <div class="section-head">
+          <h2 style="margin:0;font-size:1.05rem;">Novo Registro de Teste de Rádio HT</h2>
+          <span id="selectedCount" style="font-weight:700;color:#2563eb;">0 selecionado</span>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="dataInput">Data</label>
+            <input id="dataInput" type="date" />
+          </div>
+          <div>
+            <label for="horaInput">Hora</label>
+            <input id="horaInput" type="text" value="20:00" />
+            <div class="shift-row">
+              <button type="button" class="shift-btn" data-hora="04:00">04:00</button>
+              <button type="button" class="shift-btn" data-hora="14:00">14:00</button>
+              <button type="button" class="shift-btn" data-hora="20:00">20:00</button>
+            </div>
+          </div>
+          <div>
+            <label for="obsInput">Observação</label>
+            <input id="obsInput" type="text" placeholder="Opcional" />
+          </div>
+        </div>
+        <div class="condos-grid" id="condosGrid"></div>
+        <div class="actions-bar">
+          <button type="button" class="btn btn-primary" id="saveBtn">✓ Salvar Registro</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <script>
     const CONDOMINIOS = [
       "Acácia", "Benne Sonanz", "Dalia", "Liberty", "Saint Etienne", "San Antonio",
@@ -79,22 +434,22 @@
     const CLIENT_PINS = { colina: "colina123" };
     const ADMIN_PIN = "colina-admin";
 
-    const SUPABASE_CONFIG = {
+    const SB = {
       url: "https://kvncyptuadnuubtsprec.supabase.co",
       key: "sb_publishable_YcXgCJohjWi3dAA0sH9uKg_4Ux_WNMg",
       table: "checklist_ht_registros"
     };
 
     const params = new URLSearchParams(location.search);
-    const clienteSlug = (params.get("cliente") || "colina").toLowerCase().replace(/[^a-z0-9_-]/g, "") || "colina";
-    const expectedPin = CLIENT_PINS[clienteSlug] || "colina123";
-    const AUTH_KEY = `rondageo_ht_auth_${clienteSlug}`;
-    const ADMIN_KEY = `rondageo_ht_admin_${clienteSlug}`;
+    const slug = (params.get("cliente") || "colina").toLowerCase().replace(/[^a-z0-9_-]/g, "") || "colina";
+    const pinEsperado = CLIENT_PINS[slug] || "colina123";
+    const AUTH_KEY = `rg_auth_${slug}`;
+    const ADMIN_KEY = `rg_admin_${slug}`;
 
     let registros = [];
     let selecionados = new Set();
-    let modoAdmin = false;
-    let appInicializado = false;
+    let isAdmin = false;
+    let initDone = false;
 
     function setStatus(msg, isErr = false) {
       const el = document.getElementById("statusMsg");
@@ -103,84 +458,56 @@
       el.classList.toggle("err", Boolean(isErr));
     }
 
-    function setAdminMode(ativo) {
-      modoAdmin = Boolean(ativo);
-      document.body.classList.toggle("modo-admin", modoAdmin);
-      document.getElementById("adminBtn").textContent = modoAdmin ? "Sair Admin" : "Admin";
-      if (modoAdmin) sessionStorage.setItem(ADMIN_KEY, "1");
+    function setAdmin(ativo) {
+      isAdmin = Boolean(ativo);
+      document.body.classList.toggle("modo-admin", isAdmin);
+      document.getElementById("adminBtn").textContent = isAdmin ? "Sair Admin" : "Admin";
+      if (isAdmin) sessionStorage.setItem(ADMIN_KEY, "1");
       else sessionStorage.removeItem(ADMIN_KEY);
     }
 
-    async function supabaseRequest(path = "", options = {}) {
-      const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}${path}`, {
+    async function sbReq(query = "", options = {}) {
+      const res = await fetch(`${SB.url}/rest/v1/${SB.table}${query}`, {
         method: options.method || "GET",
         headers: {
           "Content-Type": "application/json",
-          apikey: SUPABASE_CONFIG.key,
-          Authorization: `Bearer ${SUPABASE_CONFIG.key}`,
+          apikey: SB.key,
+          Authorization: `Bearer ${SB.key}`,
           ...(options.headers || {})
         },
         body: options.body ? JSON.stringify(options.body) : undefined
       });
-      if (!res.ok) {
-        const detalhe = await res.text().catch(() => "");
-        throw new Error(`Supabase HTTP ${res.status}${detalhe ? `: ${detalhe}` : ""}`);
-      }
-      if (res.status === 204) return null;
-      return res.json();
+      if (!res.ok) throw new Error(`Supabase ${res.status}`);
+      return res.status === 204 ? null : res.json();
     }
 
-    const dbGeneric = {
-      listByCliente: (slug) =>
-        supabaseRequest(`?cliente_slug=eq.${encodeURIComponent(slug)}&order=created_at.desc`),
-      insert: (payload) =>
-        supabaseRequest("", {
-          method: "POST",
-          headers: { Prefer: "return=representation" },
-          body: payload
-        }),
-      deleteByCliente: (slug) =>
-        supabaseRequest(`?cliente_slug=eq.${encodeURIComponent(slug)}`, { method: "DELETE" })
-    };
-
-    function formatDataCurta(iso) {
-      if (!iso || !iso.includes("-")) return iso || "";
-      const [, m, d] = iso.split("-");
-      return `${d}/${m}`;
-    }
-
-    function formatDataCompleta(iso) {
-      if (!iso || !iso.includes("-")) return iso || "";
-      const [y, m, d] = iso.split("-");
-      return `${d}/${m}/${y}`;
-    }
+    const fmtCurta = (d) => (d && d.includes("-") ? `${d.split("-")[2]}/${d.split("-")[1]}` : d || "");
+    const fmtFull = (d) => (d && d.includes("-") ? `${d.split("-")[2]}/${d.split("-")[1]}/${d.split("-")[0]}` : d || "");
 
     function renderCondos() {
       const grid = document.getElementById("condosGrid");
       grid.innerHTML = "";
       CONDOMINIOS.forEach((nome) => {
-        const isSel = selecionados.has(nome);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `condo-btn ${isSel ? "selected" : ""}`;
-        btn.innerHTML = `<div class="dot">${isSel ? "✕" : ""}</div><div class="name">${nome}</div>`;
-        btn.addEventListener("click", () => {
+        btn.className = `condo-btn ${selecionados.has(nome) ? "selected" : ""}`;
+        btn.textContent = (selecionados.has(nome) ? "✕ " : "") + nome;
+        btn.onclick = () => {
           if (selecionados.has(nome)) selecionados.delete(nome);
           else selecionados.add(nome);
           renderCondos();
-        });
+        };
         grid.appendChild(btn);
       });
       document.getElementById("selectedCount").textContent = `${selecionados.size} selecionado${selecionados.size === 1 ? "" : "s"}`;
     }
 
-    function renderKPIs() {
+    function renderAll() {
       const contagem = Object.fromEntries(CONDOMINIOS.map((c) => [c, 0]));
       let totalFalhas = 0;
 
       registros.forEach((r) => {
-        const falhas = Array.isArray(r.falhas) ? r.falhas : [];
-        falhas.forEach((c) => {
+        (r.falhas || []).forEach((c) => {
           if (Object.prototype.hasOwnProperty.call(contagem, c)) {
             contagem[c] += 1;
             totalFalhas += 1;
@@ -191,161 +518,166 @@
       let topNome = "—";
       let topQtd = 0;
       for (const [nome, qtd] of Object.entries(contagem)) {
-        if (qtd > topQtd) { topQtd = qtd; topNome = nome; }
+        if (qtd > topQtd) {
+          topQtd = qtd;
+          topNome = nome;
+        }
       }
 
       document.getElementById("kpiTotal").textContent = String(registros.length);
       document.getElementById("kpiFalhas").textContent = String(totalFalhas);
       document.getElementById("kpiTopCondo").textContent = topQtd > 0 ? topNome : "—";
-      document.getElementById("kpiTopCount").textContent = `${topQtd} falha(s) no período`;
-    }
+      document.getElementById("kpiTopCount").textContent = `${topQtd} falha(s)`;
 
-    function renderMatriz() {
       document.getElementById("matrixHead").innerHTML = `
         <tr>
-          <th class="sticky-col" style="min-width:68px;">DATA</th>
-          <th class="sticky-hora" style="min-width:60px;">HORA</th>
+          <th>DATA</th>
+          <th>HORA</th>
           ${CONDOMINIOS.map((c) => `<th class="vert"><span>${c}</span></th>`).join("")}
         </tr>
       `;
 
-      const tbody = document.getElementById("matrixBody");
-      if (registros.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${CONDOMINIOS.length + 2}" style="padding:18px;color:#64748b;">Sem registros no Supabase.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = registros.map((r) => {
-        const setFalhas = new Set(Array.isArray(r.falhas) ? r.falhas : []);
-        const cells = CONDOMINIOS.map((c) => setFalhas.has(c) ? `<td class="fail-cell">X</td>` : `<td></td>`).join("");
-        return `<tr><td class="sticky-col">${formatDataCurta(r.data)}</td><td class="sticky-hora">${r.hora || ""}</td>${cells}</tr>`;
-      }).join("");
+      document.getElementById("matrixBody").innerHTML = registros.length
+        ? registros.map((r) => {
+            const setFalhas = new Set(r.falhas || []);
+            const cells = CONDOMINIOS.map((c) => (setFalhas.has(c) ? `<td class="fail-cell">X</td>` : `<td></td>`)).join("");
+            return `<tr><td>${fmtCurta(r.data)}</td><td>${r.hora || ""}</td>${cells}</tr>`;
+          }).join("")
+        : `<tr><td colspan="${CONDOMINIOS.length + 2}" style="padding:16px;color:#64748b;">Sem registros.</td></tr>`;
     }
 
-    function exportarCSV() {
-      if (!modoAdmin) {
-        alert("Exportação restrita ao administrador.");
-        return;
-      }
-      const header = ["Data", "Hora", "Observação", ...CONDOMINIOS, "Total_Falhas"];
+    function exportCSV() {
+      if (!isAdmin) return alert("Restrito ao administrador.");
+      const head = ["Data", "Hora", "Observação", ...CONDOMINIOS, "Total_Falhas"];
       const rows = registros.map((r) => {
-        const setFalhas = new Set(Array.isArray(r.falhas) ? r.falhas : []);
-        return [
-          formatDataCompleta(r.data),
-          r.hora || "",
-          r.obs || "",
-          ...CONDOMINIOS.map((c) => (setFalhas.has(c) ? "X" : "")),
-          setFalhas.size
-        ];
+        const setFalhas = new Set(r.falhas || []);
+        return [fmtFull(r.data), r.hora || "", r.obs || "", ...CONDOMINIOS.map((c) => (setFalhas.has(c) ? "X" : "")), setFalhas.size];
       });
-      const corpo = [header, ...rows]
-        .map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"))
+      const corpo = [head, ...rows]
+        .map((linha) => linha.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"))
         .join("\r\n");
-      const csvTexto = `sep=;\r\n${corpo}`;
-      const bytesUtf8 = new TextEncoder().encode(csvTexto);
+      const bytes = new TextEncoder().encode(`sep=;\r\n${corpo}`);
       const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
-      const blob = new Blob([bom, bytesUtf8], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob([bom, bytes], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `rondageo_${clienteSlug}_radio_ht.csv`;
+      a.download = `rondageo_${slug}_radio_ht.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    async function atualizarDados() {
-      setStatus("Carregando registros do Supabase...");
+    async function loadRows() {
+      setStatus("Carregando...");
       try {
-        const data = await dbGeneric.listByCliente(clienteSlug);
+        const data = await sbReq(`?cliente_slug=eq.${encodeURIComponent(slug)}&order=created_at.desc`);
         registros = Array.isArray(data) ? data : [];
-        renderKPIs();
-        renderMatriz();
-        setStatus(`Sincronizado com Supabase (${registros.length} registro(s)).`);
+        renderAll();
+        setStatus(`Sincronizado (${registros.length}).`);
       } catch (err) {
         registros = [];
-        renderKPIs();
-        renderMatriz();
-        setStatus(err.message || "Erro ao conectar ao Supabase.", true);
+        renderAll();
+        setStatus(err.message || "Erro ao carregar.", true);
       }
     }
 
     function initApp() {
-      const titulo = `RondaGeo — Teste de Rádio HT (${clienteSlug.toUpperCase()})`;
-      document.getElementById("headerTitle").textContent = titulo;
-      document.getElementById("printTitle").textContent = `${titulo} • Relatório Mensal`;
+      document.getElementById("headerTitle").textContent = `RondaGeo — Teste de Rádio HT (${slug.toUpperCase()})`;
       document.getElementById("dataInput").value = new Date().toISOString().slice(0, 10);
-      setAdminMode(sessionStorage.getItem(ADMIN_KEY) === "1");
+      setAdmin(sessionStorage.getItem(ADMIN_KEY) === "1");
       renderCondos();
 
-      if (!appInicializado) {
-        appInicializado = true;
+      if (!initDone) {
+        initDone = true;
 
         document.querySelectorAll(".shift-btn").forEach((btn) => {
-          btn.addEventListener("click", () => { document.getElementById("horaInput").value = btn.dataset.hora; });
+          btn.onclick = () => {
+            document.getElementById("horaInput").value = btn.dataset.hora;
+          };
         });
 
-        document.getElementById("toggleAllBtn").addEventListener("click", () => {
-          selecionados = selecionados.size === CONDOMINIOS.length ? new Set() : new Set(CONDOMINIOS);
-          renderCondos();
-        });
-
-        const saveBtn = document.getElementById("saveBtn");
-        saveBtn.addEventListener("click", async () => {
-          saveBtn.disabled = true;
-          setStatus("Salvando no Supabase...");
+        document.getElementById("saveBtn").onclick = async () => {
+          setStatus("Salvando...");
+          const payload = {
+            cliente_slug: slug,
+            data: document.getElementById("dataInput").value || new Date().toISOString().slice(0, 10),
+            hora: document.getElementById("horaInput").value.trim() || "20:00",
+            obs: document.getElementById("obsInput").value.trim(),
+            falhas: Array.from(selecionados)
+          };
           try {
-            const payload = {
-              cliente_slug: clienteSlug,
-              data: document.getElementById("dataInput").value || new Date().toISOString().slice(0, 10),
-              hora: document.getElementById("horaInput").value.trim() || "20:00",
-              obs: document.getElementById("obsInput").value.trim(),
-              falhas: Array.from(selecionados)
-            };
-            const rows = await dbGeneric.insert(payload);
+            const rows = await sbReq("", {
+              method: "POST",
+              headers: { Prefer: "return=representation" },
+              body: payload
+            });
             const salvo = Array.isArray(rows) ? rows[0] : rows;
             registros.unshift(salvo || payload);
             selecionados.clear();
             document.getElementById("obsInput").value = "";
             renderCondos();
-            renderKPIs();
-            renderMatriz();
-            setStatus("Registro salvo no Supabase.");
+            renderAll();
+            setStatus("Salvo.");
           } catch (err) {
-            setStatus(err.message || "Erro ao salvar no Supabase.", true);
-          } finally {
-            saveBtn.disabled = false;
+            setStatus(err.message || "Erro ao salvar.", true);
           }
-        });
+        };
 
-        document.getElementById("csvBtn").addEventListener("click", exportarCSV);
-        document.getElementById("pdfBtn").addEventListener("click", () => {
-          if (!modoAdmin) {
-            alert("Impressão/PDF restrita ao administrador.");
-            return;
-          }
-          window.print();
-        });
-
-        document.getElementById("resetBtn").addEventListener("click", async () => {
-          if (!modoAdmin) return;
-          if (!confirm("ATENÇÃO: Apagar TODOS os registros deste cliente no Supabase?")) return;
-          if (prompt("Digite APAGAR para confirmar:") !== "APAGAR") return;
-          setStatus("Apagando registros no Supabase...");
+        document.getElementById("csvBtn").onclick = exportCSV;
+        document.getElementById("pdfBtn").onclick = () => (isAdmin ? window.print() : alert("Restrito ao administrador."));
+        document.getElementById("resetBtn").onclick = async () => {
+          if (!isAdmin || !confirm("Apagar TODOS os registros?")) return;
+          if (prompt("Digite APAGAR:") !== "APAGAR") return;
           try {
-            await dbGeneric.deleteByCliente(clienteSlug);
+            await sbReq(`?cliente_slug=eq.${encodeURIComponent(slug)}`, { method: "DELETE" });
             registros = [];
-            renderKPIs();
-            renderMatriz();
-            setStatus("Registros apagados no Supabase.");
+            renderAll();
+            setStatus("Apagado.");
           } catch (err) {
-            setStatus(err.message || "Erro ao apagar no Supabase.", true);
+            setStatus(err.message || "Erro ao apagar.", true);
           }
-        });
+        };
       }
 
-      atualizarDados();
+      loadRows();
     }
 
-    function setAuthState(isAuth) {
-      document.getElementById("lockScreen").classList.toggle("hide", isAuth);
-      document.getElementById("
+    function setAuth(ok) {
+      document.getElementById("lockScreen").classList.toggle("hide", ok);
+      document.getElementById("appScreen").classList.toggle("hide", !ok);
+      if (ok) initApp();
+    }
+
+    document.getElementById("lockClientLabel").textContent = `Cliente: ${slug.toUpperCase()}`;
+
+    document.getElementById("loginForm").onsubmit = (ev) => {
+      ev.preventDefault();
+      const digitada = document.getElementById("pinInput").value.trim();
+      if (digitada === pinEsperado) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("lockError").textContent = "";
+        setAuth(true);
+      } else {
+        document.getElementById("lockError").textContent = "Senha inválida.";
+      }
+    };
+
+    document.getElementById("adminBtn").onclick = () => {
+      if (isAdmin) return setAdmin(false);
+      const senha = prompt("Senha do administrador:");
+      if (!senha) return;
+      if (senha.trim() === ADMIN_PIN) setAdmin(true);
+      else alert("Senha de administrador inválida.");
+    };
+
+    document.getElementById("lockBtn").onclick = () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      setAdmin(false);
+      document.getElementById("pinInput").value = "";
+      setAuth(false);
+    };
+
+    setAuth(sessionStorage.getItem(AUTH_KEY) === "1");
+  </script>
+</body>
+</html>
