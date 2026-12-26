@@ -3,78 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RondaGeo Checklist — Inventário e Inspeção da Portaria</title>
+  <title>RondaGeo Checklist</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --ok: #22c55e;
-      --nok: #ef4444;
-      --border: #334155;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px 16px 48px; line-height: 1.4; }
-    .container { max-width: 680px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
-    header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    .card-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 14px; color: #e2e8f0; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .card-subtitle { font-size: 0.8rem; color: var(--muted); margin: -8px 0 12px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group:last-child { margin-bottom: 0; }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
-    input, textarea { width: 100%; background: var(--card-2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; outline: none; }
-    input:focus, textarea:focus { border-color: var(--primary); }
-    .row-2, .qty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 480px) { .qty-grid { grid-template-columns: 1fr; } }
-    .qty-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-    .qty-item label { margin: 0; color: var(--text); font-size: 0.84rem; flex: 1; }
-    .qty-item input[type="number"] { width: 72px; text-align: center; padding: 7px 6px; font-weight: 600; }
-    .check-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 9px; display: flex; flex-direction: column; gap: 8px; }
-    .check-item:last-child { margin-bottom: 0; }
-    .check-item-title { font-size: 0.88rem; font-weight: 500; }
-    .status-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .status-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .status-btn.active-sim { background: rgba(34, 197, 94, 0.2); border-color: var(--ok); color: #4ade80; }
-    .status-btn.active-nao { background: rgba(239, 68, 68, 0.2); border-color: var(--nok); color: #f87171; }
-    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-    .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-whatsapp { background: #16a34a; color: #fff; }
-    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); }
-    .finalidade, footer { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.5; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ok); color: #052e16; font-weight: 700; padding: 10px 18px; border-radius: 99px; font-size: 0.85rem; display: none; z-index: 1000; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+    :root{--bg:#0f172a;--card:#1e293b;--card-2:#0b1220;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--ok:#22c55e;--nok:#ef4444;--border:#334155}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+    body{background:var(--bg);color:var(--text);padding:16px 16px 48px;line-height:1.4}
+    .container{max-width:680px;margin:0 auto}
+    header{text-align:center;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+    header h1{font-size:1.3rem}header p{font-size:.84rem;color:var(--muted);margin-top:4px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:14px}
+    .card-title{font-size:.95rem;font-weight:700;margin-bottom:12px;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:7px}
+    .card-subtitle{font-size:.8rem;color:var(--muted);margin:-6px 0 10px}
+    .form-group{margin-bottom:11px}.form-group:last-child{margin-bottom:0}
+    label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+    input,textarea{width:100%;background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:8px;font-size:.95rem}
+    .row-2,.qty-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:480px){.qty-grid{grid-template-columns:1fr}}
+    .qty-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card-2);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+    .qty-item label{margin:0;color:var(--text);font-size:.84rem;flex:1}
+    .qty-item input[type="number"]{width:72px;text-align:center;padding:6px;font-weight:600}
+    .check-item{background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px}
+    .status-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .status-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:8px;border-radius:8px;font-weight:700;cursor:pointer}
+    .active-sim{background:rgba(34,197,94,.2);border-color:var(--ok);color:#4ade80}
+    .active-nao{background:rgba(239,68,68,.2);border-color:var(--nok);color:#f87171}
+    .actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+    .btn{width:100%;padding:13px;border:0;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}.btn-whatsapp{background:#16a34a;color:#fff}
+    .btn-secondary{background:transparent;border:1px solid var(--border);color:var(--muted)}
+    .finalidade,footer{font-size:.78rem;color:var(--muted);text-align:center;margin-top:16px;line-height:1.5}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ok);color:#052e16;font-weight:700;padding:10px 18px;border-radius:99px;display:none;z-index:1000}
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>RONDAGEO CHECKLIST</h1>
-      <p>Inventário de Material Carga e Inspeção da Portaria</p>
-    </header>
-
+    <header><h1>RONDAGEO CHECKLIST</h1><p>Inventário de Material Carga e Inspeção da Portaria</p></header>
     <form id="checklistForm">
-      <div class="card">
-        <div class="card-title">1. Identificação do Posto</div>
-        <div class="form-group"><label for="condominio">Condomínio / Posto *</label><input type="text" id="condominio" required /></div>
+      <div class="card"><div class="card-title">1. Identificação do Posto</div>
+        <div class="form-group"><label for="condominio">Condomínio / Posto *</label><input id="condominio" required /></div>
         <div class="row-2">
-          <div class="form-group"><label for="dataInspecao">Data da inspeção *</label><input type="date" id="dataInspecao" required /></div>
+          <div class="form-group"><label for="dataInspecao">Data *</label><input type="date" id="dataInspecao" required /></div>
           <div class="form-group"><label for="horario">Horário *</label><input type="time" id="horario" required /></div>
         </div>
-        <div class="form-group"><label for="operador">Operador do posto *</label><input type="text" id="operador" required /></div>
-        <div class="form-group"><label for="responsavel">Responsável pela inspeção *</label><input type="text" id="responsavel" required /></div>
+        <div class="form-group"><label for="operador">Operador do posto *</label><input id="operador" required /></div>
+        <div class="form-group"><label for="responsavel">Responsável pela inspeção *</label><input id="responsavel" required /></div>
       </div>
-
-      <div class="card">
-        <div class="card-title">2. Material Carga – Quantidades</div>
-        <div class="card-subtitle">Informar a quantidade existente de cada material no posto.</div>
+      <div class="card"><div class="card-title">2. Material Carga – Quantidades</div>
+        <div class="card-subtitle">Informar a quantidade existente no posto.</div>
         <div id="materialGrid" class="qty-grid"></div>
-        <div class="row-2" style="margin-top: 12px;">
-          <div class="form-group"><label for="outrosDesc">Outros materiais (descrever)</label><input type="text" id="outrosDesc" /></div>
-          <div class="form-group"><label for="outrosQtd">
+        <div class="row-2" style="margin-top:12px">
+          <div class="form-group"><label for="outrosDesc">Outros materiais</label><input id="outrosDesc" /></div>
+          <div class="form-group"><label for="outrosQtd">Quantidade</label><input type="number" id="outrosQtd" min="0" value="0" /></div>
+        </div>
+      </div>
+      <div class="card"><div class="card-title">3. Inspeção de Funcionamento</div><div id="inspecaoList"></div></div>
+      <div class="card"><div class="card-title">4. Observações Gerais</div><textarea id="observacoes" rows="4
