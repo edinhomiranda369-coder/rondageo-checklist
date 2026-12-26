@@ -11,10 +11,11 @@
     .container{max-width:680px;margin:0 auto}
     header{text-align:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
     .brand{display:flex;flex-direction:column;align-items:center;gap:8px}
-    .logo-box{width:168px;height:96px;border-radius:14px;background:#0b1220;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .logo-box{width:176px;height:98px;border-radius:14px;background:#0b1220;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden}
     .logo-box img{width:100%;height:100%;object-fit:contain;display:block}
     header h1{font-size:1.3rem;letter-spacing:.4px}
-    header p{font-size:.84rem;color:var(--muted);margin-top:4px}
+    header .apresenta{font-size:.86rem;color:#60a5fa;font-weight:600;margin-top:2px}
+    header p{font-size:.82rem;color:var(--muted);margin-top:4px}
     .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:14px}
     .card-title{font-size:.95rem;font-weight:700;margin-bottom:12px;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:7px}
     .card-subtitle{font-size:.8rem;color:var(--muted);margin:-6px 0 10px}
@@ -33,13 +34,16 @@
     .active-nao{background:rgba(239,68,68,.2);border-color:var(--nok);color:#f87171}
     .actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
     .btn{width:100%;padding:13px;border:0;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer}
-    .btn-primary{background:var(--primary);color:#fff}.btn-whatsapp{background:#16a34a;color:#fff}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-report{background:#0284c7;color:#fff}
+    .btn-excel{background:#16a34a;color:#fff}
     .btn-secondary{background:transparent;border:1px solid var(--border);color:var(--muted)}
     .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:.82rem;color:var(--muted)}
     .btn-mini{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.78rem;cursor:pointer}
     .erro{color:#f87171;font-size:.82rem;margin-top:8px;display:none}
     .hidden{display:none}
-    .finalidade,footer{font-size:.78rem;color:var(--muted);text-align:center;margin-top:16px;line-height:1.5}
+    .relatorio-box{white-space:pre-wrap;background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.86rem;color:var(--text);margin-top:12px}
+    footer{font-size:.78rem;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
     .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ok);color:#052e16;font-weight:700;padding:10px 18px;border-radius:99px;display:none;z-index:1000}
   </style>
 </head>
@@ -56,7 +60,8 @@
         </div>
         <h1>RONDAGEO CHECKLIST</h1>
       </div>
-      <p>Inventário de Material Carga e Inspeção da Portaria</p>
+      <div class="apresenta">Sucesso Serviços de Tecnologia apresenta</div>
+      <p>Controle de Materiais, Inspeção de Equipamentos e Identificação</p>
     </header>
 
     <section id="loginBox" class="card">
@@ -76,13 +81,33 @@
       </div>
 
       <form id="checklistForm">
-        <div class="card"><div class="card-title">1. Identificação do Posto</div>
-          <div class="form-group"><label for="condominio">Condomínio / Posto *</label><input id="condominio" required /></div>
-          <div class="row-2">
-            <div class="form-group"><label for="dataInspecao">Data *</label><input type="date" id="dataInspecao" required /></div>
-            <div class="form-group"><label for="horario">Horário *</label><input type="time" id="horario" required /></div>
+        <div class="card">
+          <div class="card-title">1. Controle de Materiais – Quantidade</div>
+          <div class="card-subtitle">Informe a quantidade existente no posto.</div>
+          <div id="materialGrid" class="qty-grid"></div>
+          <div class="row-2" style="margin-top:12px">
+            <div class="form-group"><label for="outrosDesc">Outros materiais (descrição)</label><input id="outrosDesc" /></div>
+            <div class="form-group"><label for="outrosQtd">Quantidade</label><input type="number" id="outrosQtd" min="0" value="0" /></div>
           </div>
-          <div class="form-group"><label for="operador">Operador do posto *</label><input id="operador" required /></div>
-          <div class="form-group"><label for="responsavel">Responsável pela inspeção *</label><input id="responsavel" required /></div>
         </div>
-        <div class
+
+        <div class="card">
+          <div class="card-title">2. Inspeção de Equipamentos</div>
+          <div class="card-subtitle">Marcação: SIM ou NÃO.</div>
+          <div id="inspecaoList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">3. Observações</div>
+          <div class="form-group"><label for="materiaisFaltantes">Materiais faltantes</label><textarea id="materiaisFaltantes" rows="2"></textarea></div>
+          <div class="form-group"><label for="equipamentosDanificados">Equipamentos danificados</label><textarea id="equipamentosDanificados" rows="2"></textarea></div>
+          <div class="form-group"><label for="necessidadeManutencao">Necessidade de manutenção</label><textarea id="necessidadeManutencao" rows="2"></textarea></div>
+          <div class="form-group"><label for="outrasInformacoes">Outras informações</label><textarea id="outrasInformacoes" rows="2"></textarea></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">4. Identificação</div>
+          <div class="form-group"><label for="condominio">Condomínio *</label><input id="condominio" required /></div>
+          <div class="form-group"><label for="responsavel">Funcionário responsável *</label><input id="responsavel" required /></div>
+          <div class="row-2">
+            <div class="form-group"><label for="dataInspecao">Data (automática)</label><input type="date
