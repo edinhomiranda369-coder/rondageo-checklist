@@ -3,63 +3,470 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RondaGeo Checklist – Sucesso Serviços de Tecnologia</title>
+  <title>RondaGeo Checklist</title>
   <style>
     :root {
-      --bg: #f1f5f9; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
-      --muted: #475569; --orange: #ff6b00; --green: #16a34a; --red: #dc2626;
-      --blue: #2563eb; --dark: #0a0c10;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --orange: #ff6b00;
+      --green: #16a34a;
+      --red: #dc2626;
+      --blue: #2563eb;
+      --dark: #0a0c10;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 14px; line-height: 1.4; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.4;
+    }
+
     .container { max-width: 780px; margin: 0 auto; }
-    .header { background: radial-gradient(circle at top, #1b222c 0%, var(--dark) 75%); border-radius: 14px; padding: 20px 16px; text-align: center; margin-bottom: 16px; color: #f8fafc; }
-    .logo-svg { width: 230px; max-width: 85%; height: auto; display: block; margin: 0 auto; }
-    .subtitle { font-size: 13px; font-weight: 700; color: #e2e8f0; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 8px; }
-    .company-info { font-size: 12px; color: #94a3b8; margin-top: 6px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-    .card h2 { font-size: 15px; font-weight: 800; border-bottom: 2px solid var(--orange); padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .grid-qty { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+
+    .header {
+      background: radial-gradient(circle at top, #1b222c 0%, var(--dark) 75%);
+      border-radius: 14px;
+      padding: 22px 16px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      color: #f8fafc;
+    }
+
+    .logo-svg {
+      width: 230px;
+      max-width: 85%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      border-bottom: 2px solid var(--orange);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-qty {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 13px; font-weight: 600; }
-    input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #f8fafc; color: var(--text); }
+    .field label { font-size: 13px; font-weight: 600; color: var(--text); }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--orange);
+      background: #ffffff;
+    }
+
     textarea { resize: vertical; min-height: 68px; }
-    .full-width { grid-column: 1 / -1; }
-    .inspect-list, .obs-grid { display: flex; flex-direction: column; gap: 8px; }
-    .inspect-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; gap: 10px; }
+    .full-width { grid-column: 1 / -1; margin-top: 10px; }
+
+    .inspect-list, .obs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inspect-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      gap: 10px;
+    }
+
+    .inspect-row span { font-size: 14px; font-weight: 600; }
     .toggle-group { display: flex; gap: 8px; }
-    .toggle-group input { display: none; }
-    .toggle-btn { display: inline-block; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: var(--muted); cursor: pointer; }
-    .toggle-group input:checked + .toggle-btn.sim { background: var(--green); color: #fff; border-color: var(--green); }
-    .toggle-group input:checked + .toggle-btn.nao { background: var(--red); color: #fff; border-color: var(--red); }
-    .id-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .btn { border: none; border-radius: 10px; padding: 14px 16px; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; text-transform: uppercase; }
+    .toggle-group label { cursor: pointer; }
+    .toggle-group input[type="radio"] { display: none; }
+
+    .toggle-btn {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--muted);
+    }
+
+    .toggle-group input[type="radio"]:checked + .toggle-btn.sim {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .toggle-group input[type="radio"]:checked + .toggle-btn.nao {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+
+    .id-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
     .btn-save { background: var(--green); }
     .btn-report { background: var(--blue); }
     .btn-excel { background: var(--orange); }
-    .status-msg { display: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 600; text-align: center; margin-bottom: 16px; background: #dcfce7; color: #166534; }
-    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; background: #f8fafc; font-size: 13px; gap: 8px; flex-wrap: wrap; }
-    .btn-small { background: #fee2e2; color: #991b1b; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    @media print { body { background: #fff; padding: 0; } .actions, .history-card, .status-msg { display: none !important; } }
+
+    .status-msg {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .actions, .history-card, .status-msg { display: none !important; }
+      .header { background: #0a0c10 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
+    <header class="header">
       <svg class="logo-svg" viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RondaGeo">
         <defs>
-          <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#39ff14"/><stop offset="100%" stop-color="#16a34a"/></linearGradient>
-          <linearGradient id="oGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff8c1a"/><stop offset="100%" stop-color="#ff5500"/></linearGradient>
+          <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#39ff14"/>
+            <stop offset="100%" stop-color="#16a34a"/>
+          </linearGradient>
+          <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff8c1a"/>
+            <stop offset="100%" stop-color="#ff5500"/>
+          </linearGradient>
         </defs>
-        <path d="M136 32 L173 72 L228 12 L214 12 L173 56 L149 32 Z" fill="url(#gGrad)"/>
-        <text x="180" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="48">
-          <tspan fill="#ffffff">RONDA</tspan><tspan fill="url(#oGrad)">GEO</tspan>
+        <path d="M136 32 L173 72 L228 12 L214 12 L173 56 L149 32 Z" fill="url(#greenGrad)"/>
+        <path d="M148 32 L173 58 L215 12 L204 12 L173 45 L157 32 Z" fill="#0d943b" opacity="0.55"/>
+        <text x="180" y="114" text-anchor="middle" font-family="system-ui, -apple-system, Arial, sans-serif" font-weight="900" font-size="48" letter-spacing="1.5">
+          <tspan fill="#ffffff">RONDA</tspan><tspan fill="url(#orangeGrad)">GEO</tspan>
         </text>
-        <path d="M35 138 Q180 116 325 138 Q180 128 35 138 Z" fill="url(#gGrad)"/>
+        <path d="M35 138 Q180 116 325 138 Q180 128 35 138 Z" fill="url(#greenGrad)"/>
       </svg>
-      <div class="subtitle">Checklist • Sucesso Serviços de Tecnologia apresenta</div>
-      <div class="company-info">CNPJ: 70.594.133/0001-19 • (11) 98126-2401 • rondageoqr@gmail.com</div>
-    </div>
+      <div class="subtitle">Checklist</div>
+    </header>
 
-    <div id="statusMsg" class="
+    <div id="statusMsg" class="status-msg"></div>
+
+    <form id="checklistForm">
+      <section class="card">
+        <h2>1. CONTROLE DE MATERIAIS – QUANTIDADE</h2>
+        <div class="grid-qty" id="materialsGrid"></div>
+        <div class="field full-width">
+          <label for="m_outros">Outros materiais (descrição e quantidade)</label>
+          <textarea id="m_outros" placeholder="Ex.: Guarda-chuva (2), Colete refletivo (3)..."></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. INSPEÇÃO DE EQUIPAMENTOS <span style="font-size:12px;color:#475569;font-weight:700;">SIM / NÃO</span></h2>
+        <div class="inspect-list" id="inspectList"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. OBSERVAÇÕES</h2>
+        <div class="obs-grid">
+          <div class="field"><label for="o_faltantes">Materiais faltantes</label><textarea id="o_faltantes" placeholder="Descreva se houver..."></textarea></div>
+          <div class="field"><label for="o_danificados">Equipamentos danificados</label><textarea id="o_danificados" placeholder="Descreva se houver..."></textarea></div>
+          <div class="field"><label for="o_manutencao">Necessidade de manutenção</label><textarea id="o_manutencao" placeholder="Descreva se houver..."></textarea></div>
+          <div class="field"><label for="o_outras">Outras informações</label><textarea id="o_outras" placeholder="Informações adicionais..."></textarea></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. IDENTIFICAÇÃO</h2>
+        <div class="id-grid">
+          <div class="field"><label for="id_condominio">Condomínio</label><input type="text" id="id_condominio" placeholder="Nome do condomínio" required></div>
+          <div class="field"><label for="id_funcionario">Funcionário responsável</label><input type="text" id="id_funcionario" placeholder="Nome completo" required></div>
+          <div class="field"><label for="id_datahora">Data e horário automáticos</label><input type="text" id="id_datahora" readonly></div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-save" onclick="salvarChecklist()">Salvar Checklist</button>
+        <button type="button" class="btn btn-report" onclick="gerarRelatorio()">Gerar Relatório</button>
+        <button type="button" class="btn btn-excel" onclick="exportarExcel()">Exportar para Excel</button>
+      </div>
+    </form>
+
+    <section class="card history-card">
+      <h2>Checklists Salvos <button type="button" class="btn-small" onclick="limparHistorico()">Limpar Tudo</button></h2>
+      <div id="historyList"></div>
+    </section>
+  </div>
+
+  <script>
+    const MATERIAIS = [
+      "Rádio HT", "Baterias HT", "Carregadores HT", "Lanternas",
+      "Celulares corporativos", "Carregadores de celular", "Controles de portão",
+      "Chaves", "Telefones", "Cadeiras", "Computadores", "Monitores CFTV", "Nobreak"
+    ];
+
+    const EQUIPAMENTOS = [
+      "Câmeras CFTV", "Ar-condicionado", "Interfone", "Computador",
+      "Controle de acesso", "Portões", "Rádios", "Telefone", "Iluminação"
+    ];
+
+    const STORAGE_KEY = "rondageo_checklists_salvos";
+
+    function renderCampos() {
+      document.getElementById("materialsGrid").innerHTML = MATERIAIS.map((nome, i) => `
+        <div class="field">
+          <label for="mat_${i}">${nome}</label>
+          <input type="number" min="0" id="mat_${i}" placeholder="0">
+        </div>
+      `).join("");
+
+      document.getElementById("inspectList").innerHTML = EQUIPAMENTOS.map((nome, i) => `
+        <div class="inspect-row">
+          <span>${nome}</span>
+          <div class="toggle-group">
+            <label><input type="radio" name="eq_${i}" value="SIM" checked><span class="toggle-btn sim">SIM</span></label>
+            <label><input type="radio" name="eq_${i}" value="NÃO"><span class="toggle-btn nao">NÃO</span></label>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function atualizarDataHora() {
+      document.getElementById("id_datahora").value = new Date().toLocaleString("pt-BR");
+    }
+
+    function mostrarMensagem(texto) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = texto;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function coletarDados() {
+      const materiais = {};
+      MATERIAIS.forEach((nome, i) => {
+        const val = document.getElementById(`mat_${i}`).value;
+        materiais[nome] = val === "" ? "0" : val;
+      });
+
+      const equipamentos = {};
+      EQUIPAMENTOS.forEach((nome, i) => {
+        const checked = document.querySelector(`input[name="eq_${i}"]:checked`);
+        equipamentos[nome] = checked ? checked.value : "NÃO";
+      });
+
+      return {
+        condominio: document.getElementById("id_condominio").value.trim(),
+        funcionario: document.getElementById("id_funcionario").value.trim(),
+        dataHora: document.getElementById("id_datahora").value,
+        materiais,
+        outrosMateriais: document.getElementById("m_outros").value.trim(),
+        equipamentos,
+        observacoes: {
+          faltantes: document.getElementById("o_faltantes").value.trim(),
+          danificados: document.getElementById("o_danificados").value.trim(),
+          manutencao: document.getElementById("o_manutencao").value.trim(),
+          outras: document.getElementById("o_outras").value.trim()
+        }
+      };
+    }
+
+    function salvarChecklist() {
+      const condominio = document.getElementById("id_condominio").value.trim();
+      const funcionario = document.getElementById("id_funcionario").value.trim();
+      if (!condominio || !funcionario) {
+        alert("Preencha o Condomínio e o Funcionário responsável.");
+        return;
+      }
+
+      atualizarDataHora();
+      const dados = coletarDados();
+      const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      lista.unshift(dados);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+
+      renderHistorico();
+      mostrarMensagem("Checklist salvo com sucesso!");
+    }
+
+    function gerarRelatorio() {
+      atualizarDataHora();
+      window.print();
+    }
+
+    function csvCell(v) {
+      return `"${String(v || "").replace(/"/g, '""')}"`;
+    }
+
+    function exportarExcel() {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const regs = lista.length ? lista : [coletarDados()];
+
+      const headers = [
+        "Data/Hora", "Condomínio", "Funcionário responsável",
+        ...MATERIAIS.map(m => `Qtd - ${m}`), "Outros materiais",
+        ...EQUIPAMENTOS.map(e => `Inspeção - ${e}`),
+        "Materiais faltantes", "Equipamentos danificados", "Necessidade de manutenção", "Outras informações"
+      ];
+
+      const rows = [headers.map(csvCell).join(";")];
+      regs.forEach(r => {
+        rows.push([
+          r.dataHora, r.condominio, r.funcionario,
+          ...MATERIAIS.map(m => r.materiais[m] || "0"), r.outrosMateriais,
+          ...EQUIPAMENTOS.map(e => r.equipamentos[e] || ""),
+          r.observacoes.faltantes, r.observacoes.danificados, r.observacoes.manutencao, r.observacoes.outras
+        ].map(csvCell).join(";"));
+      });
+
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `RondaGeo_Checklist_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderHistorico() {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const el = document.getElementById("historyList");
+      if (!lista.length) {
+        el.innerHTML = `<p style="font-size:13px;color:#64748b;">Nenhum checklist salvo ainda.</p>`;
+        return;
+      }
+      el.innerHTML = lista.map((item, i) => `
+        <div class="history-item">
+          <div><strong>${item.condominio || "Sem condomínio"}</strong> • ${item.funcionario || "Sem nome"}<br><span style="color:#64748b;">${item.dataHora}</span></div>
+          <button type="button" class="btn-small" onclick="excluirItem(${i})">Excluir</button>
+        </div>
+      `).join("");
+    }
+
+    function excluirItem(i) {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      lista.splice(i, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+      renderHistorico();
+    }
+
+    function limparHistorico() {
+      if (confirm("Deseja apagar todos os checklists salvos neste aparelho?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistorico();
+      }
+    }
+
+    renderCampos();
+    atualizarDataHora();
+    setInterval(atualizarDataHora, 30000);
+    renderHistorico();
+  </script>
+</body>
+</html>
