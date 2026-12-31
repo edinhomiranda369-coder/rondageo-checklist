@@ -823,6 +823,102 @@
     setInterval(atualizarDataHora, 30000);
     aplicarEstadoAdmin();
     carregarChecklists();
+    async function salvarChecklistOkSupabase({
+  supabaseClient,
+  supabaseUrl,
+  anonKey,
+  clienteId,
+  checklistRondaId = null,
+  batidaRondaId = null,
+  responsavelNome = '',
+  observacao = '',
+  itens = []
+}) {
+  const totalItens = itens.length;
+  const totalOk = itens.filter((i) => Boolean(i.ok)).length;
+  const statusOk =
+    totalItens === 0
+      ? 'pendente'
+      : totalOk === totalItens
+        ? 'ok'
+        : 'ok_com_ressalva';
+
+  const payloadResumo = {
+    cliente_id: clienteId ? Number(clienteId) : null,
+    checklist_ronda_id: checklistRondaId || null,
+    batida_ronda_id: batidaRondaId ? Number(batidaRondaId) : null,
+    responsavel_nome: responsavelNome || null,
+    status_ok: statusOk,
+    total_itens: totalItens,
+    total_ok: totalOk,
+    observacao: observacao || null
+  };
+
+  let resumoId = null;
+
+  if (supabaseClient && typeof supabaseClient.from === 'function') {
+    const { data, error } = await supabaseClient
+      .from('checklist_ronda_ok')
+      .insert(payloadResumo)
+      .select('id')
+      .single();
+
+    if (error) throw error;
+    resumoId = data.id;
+
+    if (totalItens > 0) {
+      const linhas = itens.map((i) => ({
+        ronda_ok_id: resumoId,
+        padrao_id: i.padrao_id || null,
+        descricao_item: String(i.descricao || i.descricao_item || '').trim(),
+        marcado_ok: Boolean(i.ok ?? i.marcado_ok),
+        foto_url: i.foto_url || null
+      }));
+
+      const { error: errItens } = await supabaseClient
+        .from('checklist_ronda_ok_itens')
+        .insert(linhas);
+
+      if (errItens) throw errItens;
+    }
+  } else {
+    const headers = {
+      'Content-Type': 'application/json',
+      'apikey': anonKey,
+      'Authorization': `Bearer ${anonKey}`,
+      'Prefer': 'return=representation'
+    };
+
+    const resResumo = await fetch(`${supabaseUrl}/rest/v1/checklist_ronda_ok`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payloadResumo)
+    });
+    if (!resResumo.ok) throw new Error(await resResumo.text());
+    const [criado] = await resResumo.json();
+    resumoId = criado.id;
+
+    if (totalItens > 0) {
+      const linhas = itens.map((i) => ({
+        ronda_ok_id: resumoId,
+        padrao_id: i.padrao_id || null,
+        descricao_item: String(i.descricao || i.descricao_item || '').trim(),
+        marcado_ok: Boolean(i.ok ?? i.marcado_ok),
+        foto_url: i.foto_url || null
+      }));
+
+      const resItens = await fetch(`${supabaseUrl}/rest/v1/checklist_ronda_ok_itens`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(linhas)
+      });
+      if (!resItens.ok) throw new Error(await resItens.text());
+    }
+  }
+
+  return resumoId;
+}
+
   </script>
 </body>
 </html>
